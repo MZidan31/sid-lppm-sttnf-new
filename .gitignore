@@ -1,0 +1,24 @@
+# File .gitignore standar Laravel 10
+/node_modules
+/public/hot
+/public/storage
+/storage/app/public
+/storage/framework/cache
+/storage/framework/sessions
+/storage/framework/testing
+/storage/framework/views
+/storage/logs
+/vendor
+.env
+.env.backup
+.env.testing
+.phpunit.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+composer.lock
+
+# Docker
+.dockerignore
+docker-compose.yml.bak
