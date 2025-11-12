@@ -1,24 +1,35 @@
-# File .gitignore standar Laravel 10
-/node_modules
+# Aset frontend yang ter-compile
+/public/build
 /public/hot
 /public/storage
-/storage/app/public
-/storage/framework/cache
-/storage/framework/sessions
-/storage/framework/testing
-/storage/framework/views
-/storage/logs
+
+# Dependensi
+/node_modules
 /vendor
+
+# File Environment (SANGAT PENTING untuk di-ignore)
 .env
 .env.backup
-.env.testing
-.phpunit.cache
-Homestead.json
-Homestead.yaml
-npm-debug.log
-yarn-error.log
-composer.lock
+
+# File Laravel IDE helper
+_ide_helper.php
+.phpstorm.meta.php
+
+# Log dan file sementara
+/storage/logs/*.log
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*.php
+
+# Testing
+.phpunit.result.cache
+
+# File spesifik OS
+.DS_Store
+Thumbs.db
 
 # Docker
-.dockerignore
-docker-compose.yml.bak
+# Kita INGIN commit docker-compose.yml dan Dockerfiles
+# Kita TIDAK INGIN commit override lokal
+docker-compose.override.yml
