@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # 1. Service Aplikasi (Laravel / PHP)
+  app:
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+    container_name: sid_lppm_app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    ports:
+      - "8000:8000" # Port untuk 'php artisan serve'
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=${DB_DATABASE:-laravel}
+      - DB_USERNAME=${DB_USERNAME:-laravel}
+      - DB_PASSWORD=${DB_PASSWORD:-password}
+      - APP_ENV=${APP_ENV:-local}
+      - APP_DEBUG=${APP_DEBUG:-true}
+      - APP_KEY=${APP_KEY}
+
+  # 2. Service Database (MySQL 8)
+  db:
+    image: mysql:8.0
+    container_name: sid_lppm_db
+    restart: unless-stopped
+    ports:
+      - "33069:3306" # Port 33069 di host -> 3306 di container (menghindari konflik)
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-laravel}
+      MYSQL_USER: ${DB_USERNAME:-laravel}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-password}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-password}
+    volumes:
+      - sid-lppm-db-data:/var/lib/mysql
+
+volumes:
+  sid-lppm-db-data:
+    driver: local
